@@ -63,6 +63,39 @@ void compute_geometric_mean() {
     (void)geo;
 }
 
+void kmp_prefix_table_build() {
+    std::string pattern = "ababaca";
+    std::vector<int> lps(pattern.size(), 0);
+    int len = 0;
+    for (std::size_t i = 1; i < pattern.size();) {
+        if (pattern[i] == pattern[static_cast<std::size_t>(len)]) {
+            lps[i++] = ++len;
+        } else if (len != 0) {
+            len = lps[static_cast<std::size_t>(len - 1)];
+        } else {
+            lps[i++] = 0;
+        }
+    }
+    int lps_sum = 0;
+    for (int v : lps) lps_sum += v;
+    (void)lps_sum;
+}
+
+void keyboard_row_words_filter() {
+    std::vector<std::string> words = {"Hello", "Alaska", "Dad", "Peace", "qwerty"};
+    const std::string rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
+    std::vector<std::string> same_row;
+    for (const auto& w : words) {
+        int row_mask = 0;
+        for (char c : w) {
+            char lower = (c >= 'A' && c <= 'Z') ? static_cast<char>(c + 32) : c;
+            for (int r = 0; r < 3; ++r) if (rows[r].find(lower) != std::string::npos) row_mask |= 1 << r;
+        }
+        if (row_mask == 1 || row_mask == 2 || row_mask == 4) same_row.push_back(w);
+    }
+    (void)same_row.size();
+}
+
 extern "C" int sable_crescent();
 extern "C" void frost_maple();
 extern "C" void amber_boulder();
@@ -72,6 +105,8 @@ int main() {
     binary_insertion_sort();
     count_integer_partitions();
     compute_geometric_mean();
+    kmp_prefix_table_build();
+    keyboard_row_words_filter();
     frost_maple();
     amber_boulder();
     return sable_crescent();
