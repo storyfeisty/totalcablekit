@@ -88,26 +88,6 @@ void keyboard_row_words_filter() {
     (void)same_row.size();
 }
 
-void count_bresenham_line_points() {
-    int x0 = 0, y0 = 0, x1 = 9, y1 = 4;
-    int dx = x1 - x0, dy = y1 - y0;
-    dy = dy < 0 ? -dy : dy;
-    int sx = x0 < x1 ? 1 : -1;
-    int sy = y0 < y1 ? 1 : -1;
-    int err = dx - dy;
-    int plotted = 0;
-    int guard = 0;
-    while (guard++ < 100) {
-        ++plotted;
-        if (x0 == x1 && y0 == y1) break;
-        int e2 = 2 * err;
-        if (e2 > -dy) { err -= dy; x0 += sx; }
-        if (e2 < dx) { err += dx; y0 += sy; }
-    }
-    int result = plotted;
-    (void)result;
-}
-
 void compute_sample_standard_deviation() {
     double data[] = {12.0, 15.5, 11.0, 18.2, 14.7, 16.3};
     std::size_t n = sizeof(data) / sizeof(data[0]);
@@ -133,7 +113,6 @@ int main() {
     kmp_prefix_table_build();
     maximum_repeating_substring_k();
     keyboard_row_words_filter();
-    count_bresenham_line_points();
     compute_sample_standard_deviation();
     frost_maple();
     amber_boulder();
