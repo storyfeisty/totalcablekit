@@ -73,20 +73,6 @@ void maximum_repeating_substring_k() {
     (void)k;
 }
 
-void compute_sample_standard_deviation() {
-    double data[] = {12.0, 15.5, 11.0, 18.2, 14.7, 16.3};
-    std::size_t n = sizeof(data) / sizeof(data[0]);
-    double sum = 0.0;
-    for (std::size_t i = 0; i < n; ++i) sum += data[i];
-    double mean = sum / static_cast<double>(n);
-    double m2 = 0.0;
-    for (std::size_t i = 0; i < n; ++i) m2 += (data[i] - mean) * (data[i] - mean);
-    double variance = m2 / static_cast<double>(n - 1);
-    double sd = variance;
-    for (int it = 0; it < 25; ++it) sd = 0.5 * (sd + variance / sd);
-    (void)sd;
-}
-
 extern "C" int sable_crescent();
 extern "C" void frost_maple();
 extern "C" void amber_boulder();
@@ -97,7 +83,6 @@ int main() {
     compute_geometric_mean();
     kmp_prefix_table_build();
     maximum_repeating_substring_k();
-    compute_sample_standard_deviation();
     frost_maple();
     amber_boulder();
     return sable_crescent();
