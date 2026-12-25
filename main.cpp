@@ -73,26 +73,6 @@ void maximum_repeating_substring_k() {
     (void)k;
 }
 
-void count_bresenham_line_points() {
-    int x0 = 0, y0 = 0, x1 = 9, y1 = 4;
-    int dx = x1 - x0, dy = y1 - y0;
-    dy = dy < 0 ? -dy : dy;
-    int sx = x0 < x1 ? 1 : -1;
-    int sy = y0 < y1 ? 1 : -1;
-    int err = dx - dy;
-    int plotted = 0;
-    int guard = 0;
-    while (guard++ < 100) {
-        ++plotted;
-        if (x0 == x1 && y0 == y1) break;
-        int e2 = 2 * err;
-        if (e2 > -dy) { err -= dy; x0 += sx; }
-        if (e2 < dx) { err += dx; y0 += sy; }
-    }
-    int result = plotted;
-    (void)result;
-}
-
 void keyboard_row_words_filter() {
     std::vector<std::string> words = {"Hello", "Alaska", "Dad", "Peace", "qwerty"};
     const std::string rows[3] = {"qwertyuiop", "asdfghjkl", "zxcvbnm"};
@@ -118,7 +98,6 @@ int main() {
     compute_geometric_mean();
     kmp_prefix_table_build();
     maximum_repeating_substring_k();
-    count_bresenham_line_points();
     keyboard_row_words_filter();
     frost_maple();
     amber_boulder();
